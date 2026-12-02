@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>zetta.ai — Tecnologia sob medida para negócios de Recife e Região</title>
+  <meta name="description" content="Sites, dashboards de gestão, automações com N8N e chatbots para negócios locais de Recife e Região Metropolitana." />
+  <meta name="theme-color" content="#07080a" />
+  <meta property="og:title" content="zetta.ai — Tecnologia sob medida para negócios locais" />
+  <meta property="og:description" content="Sites, dashboards, automações com N8N e chatbots. Feito em Recife, para Recife e Região." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080a'/%3E%3Cpath d='M18 20h28L20 44h26' stroke='%23ff5b2e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ===== Preloader ===== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__word">
+        <span>z</span><span>e</span><span>t</span><span>t</span><span>a</span><span class="accent">.</span><span>a</span><span>i</span>
+      </div>
+      <div class="loader__meta">
+        <span class="mono">Recife · PE</span>
+        <span class="mono loader__count">000</span>
+      </div>
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ===== Overlays ===== -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+  <canvas class="webgl" aria-hidden="true"></canvas>
+
+  <!-- ===== Nav ===== -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="zetta.ai — início">
+      <svg viewBox="0 0 32 32" class="nav__mark" aria-hidden="true"><path d="M8 9h16L9 23h15" /></svg>
+      <span>zetta<em>.ai</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#solucoes">Soluções</a>
+      <a href="#processo">Processo</a>
+      <a href="#onde">Onde atuamos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="#contato" class="nav__cta" data-magnetic>
+      <span>Conversar</span>
+      <i class="nav__cta-dot"></i>
+    </a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" aria-hidden="true">
+    <nav class="menu__links">
+      <a href="#solucoes"><span class="mono">01</span>Soluções</a>
+      <a href="#processo"><span class="mono">02</span>Processo</a>
+      <a href="#onde"><span class="mono">03</span>Onde atuamos</a>
+      <a href="#faq"><span class="mono">04</span>Dúvidas</a>
+      <a href="#contato"><span class="mono">05</span>Contato</a>
+    </nav>
+    <p class="menu__foot mono">8°03′S 34°52′O — Recife, Pernambuco</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero__orb" aria-hidden="true"></div>
+      <div class="hero__top">
+        <span class="eyebrow"><i></i>Estúdio de tecnologia · Recife &amp; RMR</span>
+        <span class="mono hero__coords">8°03′S&nbsp;&nbsp;34°52′O</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span class="line__in">Tecnologia de</span></span>
+        <span class="line"><span class="line__in">gente grande pro</span></span>
+        <span class="line"><span class="line__in"><em class="serif-accent">seu negócio</em> local.</span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lead">
+          Sites, dashboards de gestão, automações com N8N e chatbots que atendem enquanto você trabalha.
+          Feito em Recife, pra quem faz Recife acontecer.
+        </p>
+        <div class="hero__actions">
+          <a href="#contato" class="btn btn--primary" data-magnetic data-cursor="Vamos?">
+            <span>Quero uma solução</span>
+            <i class="btn__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i>
+          </a>
+          <a href="#solucoes" class="btn btn--ghost" data-magnetic>
+            <span>Ver o que fazemos</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll mono" aria-hidden="true">
+        <span>Role</span><i></i>
+      </div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <section class="ticker" aria-label="Serviços">
+      <div class="ticker__track">
+        <div class="ticker__row">
+          <span>Sites</span><b>✦</b><span>Dashboards</span><b>✦</b><span>Automações N8N</span><b>✦</b><span>Chatbots</span><b>✦</b><span>Sistemas sob medida</span><b>✦</b><span>Inteligência Artificial</span><b>✦</b>
+        </div>
+        <div class="ticker__row" aria-hidden="true">
+          <span>Sites</span><b>✦</b><span>Dashboards</span><b>✦</b><span>Automações N8N</span><b>✦</b><span>Chatbots</span><b>✦</b><span>Sistemas sob medida</span><b>✦</b><span>Inteligência Artificial</span><b>✦</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Manifesto ===== -->
+    <section class="manifesto">
+      <span class="eyebrow"><i></i>Manifesto</span>
+      <p class="manifesto__text" data-words>
+        Negócio local não precisa de tecnologia pequena. A padaria da esquina, a clínica do bairro e a loja do centro
+        merecem as mesmas ferramentas das grandes empresas — só que sob medida, sem complicação e com alguém
+        do lado que fala a sua língua.
+      </p>
+      <div class="manifesto__sign">
+        <span class="mono">— zetta.ai</span>
+        <span class="mono">Recife, 2026</span>
+      </div>
+    </section>
+
+    <!-- ===== Services (horizontal) ===== -->
+    <section class="services" id="solucoes">
+      <div class="services__pin">
+        <div class="services__head">
+          <div>
+            <span class="eyebrow"><i></i>Soluções</span>
+            <h2 class="h2" data-split>O que a gente <em class="serif-accent">constrói</em></h2>
+          </div>
+          <div class="services__progress"><span></span></div>
+        </div>
+
+        <div class="services__track">
+
+          <!-- 01 Sites -->
+          <article class="svc">
+            <div class="shell"><div class="core svc__core">
+              <div class="svc__info">
+                <span class="mono svc__num">01 / 05</span>
+                <h3>Sites que vendem</h3>
+                <p>Sites rápidos, bonitos e pensados pra converter visita em cliente. Pra negócios, empresas e profissionais — com SEO local pra aparecer quando alguém busca no Google.</p>
+                <ul class="tags"><li>Landing pages</li><li>Sites institucionais</li><li>Cardápios digitais</li><li>Portfólios</li></ul>
+              </div>
+              <div class="svc__visual vis-site" aria-hidden="true">
+                <div class="browser">
+                  <div class="browser__bar"><i></i><i></i><i></i><span class="mono">seunegocio.com.br</span></div>
+                  <div class="browser__body">
+                    <div class="sk sk--nav"></div>
+                    <div class="sk sk--h1"></div>
+                    <div class="sk sk--h1 short"></div>
+                    <div class="sk sk--btn"></div>
+                    <div class="sk-grid"><div class="sk sk--card"></div><div class="sk sk--card"></div><div class="sk sk--card"></div></div>
+                  </div>
+                  <div class="browser__cursor"></div>
+                </div>
+                <div class="float-badge mono"><span class="pulse"></span>Lighthouse 98</div>
+              </div>
+            </div></div>
+          </article>
+
+          <!-- 02 Dashboards -->
+          <article class="svc">
+            <div class="shell"><div class="core svc__core">
+              <div class="svc__info">
+                <span class="mono svc__num">02 / 05</span>
+                <h3>Dashboards de gestão</h3>
+                <p>Vendas, estoque, financeiro e atendimento num painel só, atualizado sozinho. Chega de caçar número em planilha: você abre e sabe exatamente como o negócio está.</p>
+                <ul class="tags"><li>Indicadores em tempo real</li><li>Relatórios automáticos</li><li>Integração com planilhas</li></ul>
+              </div>
+              <div class="svc__visual vis-dash" aria-hidden="true">
+                <div class="dash">
+                  <div class="dash__kpis">
+                    <div class="kpi"><span class="mono">Faturamento</span><strong data-count="48920" data-prefix="R$ ">R$ 0</strong><em class="up">+18%</em></div>
+                    <div class="kpi"><span class="mono">Pedidos</span><strong data-count="1284">0</strong><em class="up">+9%</em></div>
+                  </div>
+                  <div class="dash__chart">
+                    <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="g-area" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0" stop-color="#ff5b2e" stop-opacity=".45"/>
+                          <stop offset="1" stop-color="#ff5b2e" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="dash__area" d="M0 95 C30 90 40 70 70 72 S120 50 150 55 S200 25 230 30 S280 12 300 8 V120 H0Z" fill="url(#g-area)"/>
+                      <path class="dash__line" d="M0 95 C30 90 40 70 70 72 S120 50 150 55 S200 25 230 30 S280 12 300 8" />
+                    </svg>
+                  </div>
+                  <div class="dash__bars">
+                    <i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.36"></i><i style="--h:.72"></i><i style="--h:.64"></i><i style="--h:.88"></i><i style="--h:.78"></i><i style="--h:1"></i>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+
+          <!-- 03 Automações -->
+          <article class="svc">
+            <div class="shell"><div class="core svc__core">
+              <div class="svc__info">
+                <span class="mono svc__num">03 / 05</span>
+                <h3>Automações com N8N</h3>
+                <p>Aquela tarefa repetitiva que come horas da sua semana? A gente coloca no piloto automático. Pedido chega, planilha atualiza, cliente recebe confirmação e você recebe o aviso.</p>
+                <ul class="tags"><li>Fluxos N8N</li><li>Integração entre sistemas</li><li>Notificações</li><li>Rotinas agendadas</li></ul>
+              </div>
+              <div class="svc__visual vis-flow" aria-hidden="true">
+                <svg class="flow" viewBox="0 0 420 300">
+                  <path class="flow__path" d="M70 70 C140 70 140 150 210 150" />
+                  <path class="flow__path" d="M210 150 C280 150 280 70 350 70" />
+                  <path class="flow__path" d="M210 150 C280 150 280 230 350 230" />
+                  <path class="flow__path" d="M70 230 C140 230 140 150 210 150" />
+                  <path class="flow__pulse" d="M70 70 C140 70 140 150 210 150" />
+                  <path class="flow__pulse d2" d="M210 150 C280 150 280 70 350 70" />
+                  <path class="flow__pulse d3" d="M210 150 C280 150 280 230 350 230" />
+                  <path class="flow__pulse d4" d="M70 230 C140 230 140 150 210 150" />
+                </svg>
+                <div class="node" style="--x:16.6%;--y:23.3%"><i>⚡</i><span>Novo pedido</span></div>
+                <div class="node" style="--x:16.6%;--y:76.6%"><i>✉</i><span>Formulário</span></div>
+                <div class="node node--hub" style="--x:50%;--y:50%"><i>n8n</i></div>
+                <div class="node" style="--x:83.3%;--y:23.3%"><i>▦</i><span>Planilha</span></div>
+                <div class="node" style="--x:83.3%;--y:76.6%"><i>◉</i><span>WhatsApp</span></div>
+              </div>
+            </div></div>
+          </article>
+
+          <!-- 04 Chatbots -->
+          <article class="svc">
+            <div class="shell"><div class="core svc__core">
+              <div class="svc__info">
+                <span class="mono svc__num">04 / 05</span>
+                <h3>Chatbots &amp; IA</h3>
+                <p>Atendimento no WhatsApp e no site 24 horas por dia: responde dúvidas, agenda horários, anota pedidos e passa pra um humano quando precisa. Com inteligência artificial treinada no seu negócio.</p>
+                <ul class="tags"><li>WhatsApp</li><li>Agendamentos</li><li>Pedidos</li><li>IA treinada</li></ul>
+              </div>
+              <div class="svc__visual vis-chat" aria-hidden="true">
+                <div class="phone">
+                  <div class="phone__head"><span class="avatar">Z</span><div><b>Atendimento</b><span class="mono">online agora</span></div></div>
+                  <div class="phone__body">
+                    <div class="msg in">Oi! Vocês abrem domingo?</div>
+                    <div class="msg out">Abrimos sim! Das 10h às 22h. Quer que eu reserve uma mesa? 🙂</div>
+                    <div class="msg in">Quero, pra 4 pessoas às 20h</div>
+                    <div class="msg out">Pronto! Mesa para 4 reservada, domingo às 20h. Te mando um lembrete no dia ✔</div>
+                    <div class="typing"><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+
+          <!-- 05 Sistemas -->
+          <article class="svc">
+            <div class="shell"><div class="core svc__core">
+              <div class="svc__info">
+                <span class="mono svc__num">05 / 05</span>
+                <h3>Sistemas sob medida</h3>
+                <p>Agenda de salão, controle de estoque, CRM de clientes, gestão de pedidos. Quando nenhum aplicativo pronto serve direito, a gente constrói o que encaixa no seu jeito de trabalhar.</p>
+                <ul class="tags"><li>Agendamento</li><li>Estoque</li><li>CRM</li><li>Painéis internos</li></ul>
+              </div>
+              <div class="svc__visual vis-sys" aria-hidden="true">
+                <div class="cal">
+                  <div class="cal__head mono"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span></div>
+                  <div class="cal__grid">
+                    <i class="on" style="--d:0"></i><i></i><i class="on c2" style="--d:2"></i><i></i><i class="on" style="--d:4"></i>
+                    <i></i><i class="on c2" style="--d:5"></i><i></i><i class="on" style="--d:7"></i><i></i>
+                    <i class="on" style="--d:9"></i><i></i><i class="on" style="--d:11"></i><i class="on c2" style="--d:12"></i><i></i>
+                    <i></i><i class="on" style="--d:14"></i><i></i><i></i><i class="on c2" style="--d:16"></i>
+                  </div>
+                  <div class="cal__foot mono"><span class="pulse"></span>12 horários confirmados hoje</div>
+                </div>
+              </div>
+            </div></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Why (bento) ===== -->
+    <section class="why">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>Por que a Zetta</span>
+        <h2 class="h2" data-split>Tecnologia com <em class="serif-accent">sotaque</em> pernambucano</h2>
+      </div>
+      <div class="bento">
+        <div class="shell bento__a reveal"><div class="core">
+          <span class="mono bento__k">Local de verdade</span>
+          <h3>A gente vai até o seu negócio.</h3>
+          <p>Nada de atendimento por ticket. Conversa olho no olho, entende a sua rotina e desenha a solução em cima dela.</p>
+          <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        </div></div>
+        <div class="shell bento__b reveal"><div class="core">
+          <span class="mono bento__k">Disponível</span>
+          <div class="big-num"><span data-count="24">0</span><small>/7</small></div>
+          <p>Seu atendimento e suas automações rodando de madrugada, no feriado e no São João.</p>
+        </div></div>
+        <div class="shell bento__c reveal"><div class="core">
+          <span class="mono bento__k">Sem tecnês</span>
+          <h3>Explicado em português claro.</h3>
+          <p>Você entende o que está pagando e o que cada coisa faz.</p>
+        </div></div>
+        <div class="shell bento__d reveal"><div class="core">
+          <span class="mono bento__k">Do começo ao depois</span>
+          <h3>Não some depois da entrega.</h3>
+          <p>Treinamento da equipe, ajustes e acompanhamento pra solução evoluir junto com o negócio.</p>
+          <div class="spark" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L25 44 L50 46 L75 34 L100 36 L125 22 L150 26 L175 12 L200 6"/></svg></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== Process ===== -->
+    <section class="process" id="processo">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>Processo</span>
+        <h2 class="h2" data-split>Do papo ao <em class="serif-accent">no ar</em> em 4 passos</h2>
+      </div>
+      <div class="process__list">
+        <div class="process__line" aria-hidden="true"><span></span></div>
+        <div class="step reveal">
+          <span class="step__n">01</span>
+          <div><h3>Diagnóstico</h3><p>Um café, uma conversa. Entendemos como o seu negócio funciona hoje e onde o tempo e o dinheiro estão escapando.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__n">02</span>
+          <div><h3>Desenho da solução</h3><p>Proposta clara: o que vai ser feito, em quanto tempo e quanto custa. Sem letra miúda.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__n">03</span>
+          <div><h3>Construção</h3><p>Entregas em etapas curtas pra você ver tudo andando e opinar no caminho, não só no final.</p></div>
+        </div>
+        <div class="step reveal">
+          <span class="step__n">04</span>
+          <div><h3>Lançamento &amp; evolução</h3><p>Colocamos no ar, treinamos sua equipe e seguimos de perto pra medir resultado e melhorar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Segments ===== -->
+    <section class="segments">
+      <div class="section-head center">
+        <span class="eyebrow"><i></i>Pra quem</span>
+        <h2 class="h2" data-split>Feito pra quem <em class="serif-accent">move</em> a cidade</h2>
+      </div>
+      <div class="chips">
+        <div class="chips__row">
+          <span>Restaurantes</span><span>Clínicas</span><span>Salões de beleza</span><span>Lojas</span><span>Academias</span><span>Escritórios</span><span>Imobiliárias</span><span>Pet shops</span>
+          <span>Restaurantes</span><span>Clínicas</span><span>Salões de beleza</span><span>Lojas</span><span>Academias</span><span>Escritórios</span><span>Imobiliárias</span><span>Pet shops</span>
+        </div>
+        <div class="chips__row rev">
+          <span>Advogados</span><span>Contadores</span><span>Cafeterias</span><span>Oficinas</span><span>Profissionais liberais</span><span>Escolas</span><span>Pousadas</span><span>Distribuidoras</span>
+          <span>Advogados</span><span>Contadores</span><span>Cafeterias</span><span>Oficinas</span><span>Profissionais liberais</span><span>Escolas</span><span>Pousadas</span><span>Distribuidoras</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Where ===== -->
+    <section class="where" id="onde">
+      <div class="where__grid">
+        <div class="where__left">
+          <span class="eyebrow"><i></i>Onde atuamos</span>
+          <h2 class="h2" data-split>Do Marco Zero pra <em class="serif-accent">toda</em> a Região Metropolitana</h2>
+          <p class="where__lead">Atendimento presencial em Recife e na RMR. Remoto pra qualquer lugar do Brasil.</p>
+          <div class="where__map" aria-hidden="true">
+            <svg viewBox="0 0 300 300">
+              <circle cx="150" cy="150" r="140" class="ring" />
+              <circle cx="150" cy="150" r="95" class="ring" />
+              <circle cx="150" cy="150" r="50" class="ring" />
+              <line x1="150" y1="0" x2="150" y2="300" class="axis"/>
+              <line x1="0" y1="150" x2="300" y2="150" class="axis"/>
+              <g class="sweep"><path d="M150 150 L150 10 A140 140 0 0 1 271 80 Z" /></g>
+              <circle class="pin pin--main" cx="158" cy="152" r="5"/>
+              <circle class="pin" cx="168" cy="118" r="3"/>
+              <circle class="pin" cx="140" cy="200" r="3"/>
+              <circle class="pin" cx="170" cy="90" r="3"/>
+              <circle class="pin" cx="110" cy="150" r="3"/>
+              <circle class="pin" cx="125" cy="245" r="3"/>
+              <circle class="pin" cx="178" cy="60" r="3"/>
+              <circle class="pin" cx="190" cy="40" r="3"/>
+              <circle class="pin" cx="96" cy="170" r="3"/>
+              <circle class="pin" cx="115" cy="270" r="3"/>
+            </svg>
+            <span class="mono where__tag">Recife · 8°03′S 34°52′O</span>
+          </div>
+        </div>
+        <ul class="cities">
+          <li><span class="mono">01</span>Recife</li>
+          <li><span class="mono">02</span>Olinda</li>
+          <li><span class="mono">03</span>Jaboatão dos Guararapes</li>
+          <li><span class="mono">04</span>Paulista</li>
+          <li><span class="mono">05</span>Camaragibe</li>
+          <li><span class="mono">06</span>Cabo de Santo Agostinho</li>
+          <li><span class="mono">07</span>Abreu e Lima</li>
+          <li><span class="mono">08</span>Igarassu</li>
+          <li><span class="mono">09</span>São Lourenço da Mata</li>
+          <li><span class="mono">10</span>Ipojuca</li>
+          <li><span class="mono">11</span>Moreno</li>
+          <li><span class="mono">12</span>Itamaracá</li>
+          <li><span class="mono">13</span>Itapissuma</li>
+          <li><span class="mono">14</span>Araçoiaba</li>
+          <li><span class="mono">15</span>Goiana</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq" id="faq">
+      <div class="section-head">
+        <span class="eyebrow"><i></i>Dúvidas</span>
+        <h2 class="h2" data-split>Perguntas <em class="serif-accent">frequentes</em></h2>
+      </div>
+      <div class="faq__list">
+        <details class="qa reveal">
+          <summary><span>Meu negócio é pequeno. Isso é pra mim?</span><i></i></summary>
+          <div class="qa__a"><p>É exatamente pra você. A gente começa pelo que traz mais retorno com menos investimento — às vezes é um site, às vezes é só automatizar o atendimento no WhatsApp — e cresce a partir daí.</p></div>
+        </details>
+        <details class="qa reveal">
+          <summary><span>Quanto tempo leva pra ficar pronto?</span><i></i></summary>
+          <div class="qa__a"><p>Depende do tamanho. Um site ou uma automação simples costuma ficar pronto em poucas semanas. Projetos maiores são entregues em etapas, então você já começa a usar antes do fim.</p></div>
+        </details>
+        <details class="qa reveal">
+          <summary><span>O que é N8N?</span><i></i></summary>
+          <div class="qa__a"><p>É uma ferramenta de automação que conecta os sistemas que você já usa — WhatsApp, planilhas, e-mail, sistemas de venda — pra que eles conversem sozinhos. Em vez de alguém copiar e colar dados o dia todo, o fluxo faz isso automaticamente.</p></div>
+        </details>
+        <details class="qa reveal">
+          <summary><span>Preciso entender de tecnologia?</span><i></i></summary>
+          <div class="qa__a"><p>Não. A gente cuida da parte técnica, explica tudo em português claro e treina você e sua equipe pra usar no dia a dia.</p></div>
+        </details>
+        <details class="qa reveal">
+          <summary><span>Vocês atendem fora de Recife?</span><i></i></summary>
+          <div class="qa__a"><p>Sim. O atendimento presencial é em Recife e Região Metropolitana, mas trabalhamos remotamente com negócios de qualquer lugar do Brasil.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta" id="contato">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <span class="eyebrow"><i></i>Contato</span>
+      <h2 class="cta__title" data-split>Bora colocar seu negócio <em class="serif-accent">no automático?</em></h2>
+      <p class="cta__lead">Conta pra gente o que tá tomando o seu tempo. A primeira conversa é por nossa conta.</p>
+      <div class="cta__actions">
+        <a href="#" class="btn btn--primary btn--xl js-whatsapp" target="_blank" rel="noopener" data-magnetic data-cursor="WhatsApp">
+          <span>Chamar no WhatsApp</span>
+          <i class="btn__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i>
+        </a>
+        <a href="#" class="btn btn--ghost btn--xl js-email" data-magnetic>
+          <span class="js-email-label">contato@zetta.ai</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <p class="footer__tag">Tecnologia sob medida para negócios locais.</p>
+        <p class="mono footer__muted">Recife · Pernambuco · Brasil</p>
+      </div>
+      <div class="footer__cols">
+        <div><span class="mono footer__muted">Navegue</span><a href="#solucoes">Soluções</a><a href="#processo">Processo</a><a href="#onde">Onde atuamos</a><a href="#faq">Dúvidas</a></div>
+        <div><span class="mono footer__muted">Social</span><a href="#" class="js-insta" target="_blank" rel="noopener">Instagram</a><a href="#" class="js-linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true">zetta<em>.ai</em></div>
+    <div class="footer__bottom mono">
+      <span>© <span class="js-year">2026</span> zetta.ai</span>
+      <a href="#top" class="to-top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
