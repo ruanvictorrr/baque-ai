@@ -282,7 +282,6 @@ body.menu-open .menu__links a:nth-child(5) { transition-delay: 0.30s; }
 .manifesto__sign { display: flex; gap: 2rem; margin-top: 3rem; color: var(--sand-faint); }
 
 /* ---------- Services ---------- */
-.services { background: var(--ink); }
 .services__pin { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 6.5rem 0 3rem; overflow: hidden; }
 .services__head { padding: 0 var(--pad); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.4rem; margin-bottom: 3rem; }
 .services__head .h2 { margin-top: 1.2rem; }

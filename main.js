@@ -111,16 +111,12 @@ function setupGL() {
     morph: 1, camY: -0.4, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', endTrigger: '.manifesto', end: 'center center', scrub: 1.2 },
   });
-  let inRange = true;
+  // depois do manifesto o mar de partículas segue até o fim, mais discreto para não brigar com o texto
   gsap.fromTo(canvas, { opacity: 1 }, {
-    opacity: 0, ease: 'none',
-    scrollTrigger: {
-      trigger: '.manifesto', start: '55% center', end: 'bottom top', scrub: true,
-      onLeave: () => { inRange = false; gl.setRunning(false); },
-      onEnterBack: () => { inRange = true; gl.setRunning(true); },
-    },
+    opacity: 0.55, ease: 'none',
+    scrollTrigger: { trigger: '.manifesto', start: '55% center', end: 'bottom top', scrub: true },
   });
-  document.addEventListener('visibilitychange', () => gl.setRunning(!document.hidden && inRange));
+  document.addEventListener('visibilitychange', () => gl.setRunning(!document.hidden));
   ScrollTrigger.refresh();
 }
 
