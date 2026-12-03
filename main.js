@@ -7,7 +7,7 @@ const CONFIG = {
   whatsapp: '5581900000000', // DDI + DDD + número, só dígitos
   whatsappMsg: 'Oi, Baque! Vim pelo site e quero conversar sobre uma solução para o meu negócio.',
   email: 'contato@baque.ai',
-  instagram: 'https://instagram.com/',
+  instagram: 'https://www.instagram.com/baque.ai',
   linkedin: 'https://linkedin.com/',
 };
 

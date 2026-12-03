@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Baque Marca";
+  src: url("fonts/baque-marca.woff") format("woff");
+  font-display: block;
+  unicode-range: U+0042, U+0062;
+}
 /* =========================================================
    baque.ai — identidade visual
    Paleta oficial: Deep Dark (#17252A) · Deep Teal (#2B7A78) · Fresh Teal (#3AAFA9)
@@ -163,7 +169,7 @@ section { position: relative; }
 }
 .loader__inner { width: min(560px, 82vw); }
 .loader__word {
-  display: flex; font-family: var(--f-display); font-weight: 600;
+  display: flex; align-items: baseline; font-family: var(--f-display); font-weight: 600;
   font-size: clamp(3.5rem, 13vw, 8rem); line-height: 0.9; letter-spacing: -0.05em; overflow: hidden;
 }
 .loader__word span { display: inline-block; transform: translateY(110%); }
@@ -213,7 +219,12 @@ section { position: relative; }
 .nav.is-hidden { transform: translateY(-150%); }
 .nav__logo { display: flex; align-items: center; gap: 0.55rem; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.03em; }
 .nav__logo em { font-style: normal; color: var(--color-accent); }
-.nav__mark { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* marca: o "b" de baque vem da fonte "Baque Marca" (só tem o b/B desenhado como o logo);
+   as outras letras caem na fonte normal, então o b vira texto de verdade e herda cor, degradê e espaçamento */
+.nav__word, .loader__word, .footer__word { font-family: "Baque Marca", var(--f-display); }
+.wm { font-family: "Baque Marca", var(--f-mono); white-space: nowrap; }
+.nav__b { display: inline-block; transition: transform 0.6s var(--ease); transform-origin: 50% 90%; }
+.nav__logo:hover .nav__b { transform: rotate(-8deg); }
 .nav__links { display: flex; gap: 1.6rem; }
 .nav__links a { font-size: 0.9rem; color: var(--color-text-muted); position: relative; transition: color 0.4s var(--ease); }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease); }
@@ -281,7 +292,7 @@ body.menu-open .menu__links a:nth-child(5) { transition-delay: 0.30s; }
 .hero__title .line__in { display: inline-block; transform: translateY(110%); }
 .hero__title .serif-accent { font-size: 1.06em; letter-spacing: -0.03em; }
 .hero__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
-.hero__lead { max-width: 34rem; color: var(--color-text-muted); font-size: clamp(1rem, 1.3vw, 1.18rem); }
+.hero__lead { max-width: 33rem; color: var(--color-text-muted); font-family: var(--f-serif); font-weight: 400; font-size: clamp(1.35rem, 1.9vw, 1.75rem); line-height: 1.28; letter-spacing: -0.005em; }
 .hero__actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .hero__scroll { position: absolute; left: 50%; bottom: 2.2rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; color: var(--color-text-faint); }
 .hero__scroll i { width: 1px; height: 3rem; background: linear-gradient(var(--color-text-faint), transparent); position: relative; overflow: hidden; }
@@ -302,8 +313,8 @@ body.menu-open .menu__links a:nth-child(5) { transition-delay: 0.30s; }
 .manifesto { padding: clamp(7rem, 16vw, 14rem) var(--pad); max-width: 1500px; }
 .manifesto__text {
   margin-top: 2.4rem;
-  font-family: var(--f-display); font-weight: 500;
-  font-size: clamp(1.9rem, 4.4vw, 4.4rem); line-height: 1.08; letter-spacing: -0.035em;
+  font-family: var(--f-serif); font-weight: 400;
+  font-size: clamp(2.2rem, 5.2vw, 5.4rem); line-height: 1.04; letter-spacing: -0.015em;
 }
 .manifesto__text .mw { opacity: 0.14; transition: none; }
 .manifesto__sign { display: flex; gap: 2rem; margin-top: 3rem; color: var(--color-text-faint); }
@@ -551,11 +562,11 @@ body.menu-open .menu__links a:nth-child(5) { transition-delay: 0.30s; }
 .footer__cols a { color: var(--color-text-muted); transition: color 0.4s var(--ease); }
 .footer__cols a:hover { color: var(--color-accent); }
 .footer__word {
-  font-family: var(--f-display); font-weight: 600; font-size: clamp(5rem, 24vw, 26rem); line-height: 0.8; letter-spacing: -0.07em;
+  font-family: "Baque Marca", var(--f-display); font-weight: 600; font-size: clamp(4.5rem, 22vw, 24rem); line-height: 0.8; letter-spacing: -0.07em;
   margin-top: 4rem; white-space: nowrap; text-align: center;
   background: linear-gradient(180deg, var(--color-text) 20%, rgb(var(--rgb-text) / .05) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.footer__word em { font-style: normal; background: linear-gradient(180deg, var(--color-accent) 20%, rgb(var(--rgb-accent) / .05) 100%); -webkit-background-clip: text; background-clip: text; }
+.footer__word em { font-style: normal; padding-right: 0.08em; background: linear-gradient(180deg, var(--color-accent) 20%, rgb(var(--rgb-accent) / .05) 100%); -webkit-background-clip: text; background-clip: text; }
 .footer__bottom { display: flex; justify-content: space-between; margin-top: 2rem; color: var(--color-text-faint); }
 .to-top:hover { color: var(--color-accent); }
 
