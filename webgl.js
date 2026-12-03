@@ -38,9 +38,9 @@ const vertex = /* glsl */ `
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * (.55 + aRand*.9) * uPixelRatio * (1. / -mv.z);
 
-    vec3 coral = vec3(1., .357, .18);
-    vec3 aqua  = vec3(.43, .906, .847);
-    vec3 sand  = vec3(.925, .91, .88);
+    vec3 coral = vec3(.227, .686, .663); // Fresh Teal #3AAFA9
+    vec3 aqua  = vec3(.871, .949, .945); // Soft Mint #DEF2F1
+    vec3 sand  = vec3(.996, 1., 1.); // Pure White #FEFFFF
     float k = smoothstep(-1.6, 1.8, p.y + p.x*.35);
     vColor = mix(coral, aqua, k);
     vColor = mix(vColor, sand, step(.94, aRand) * .8);
