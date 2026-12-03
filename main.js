@@ -101,7 +101,7 @@ const canvas = $('.webgl');
 const hasWebGL2 = gpu.webgl2 && !lite;
 const useFallback = () => { document.documentElement.classList.add('no-webgl'); canvas.style.display = 'none'; };
 if (!hasWebGL2) useFallback();
-else import('./webgl.js')
+else import('./webgl.js?v=2026120301')
   .then((mod) => { gl = mod.createScene(canvas); setupGL(); })
   .catch((e) => { console.warn('WebGL indisponível', e); useFallback(); });
 

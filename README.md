@@ -38,3 +38,7 @@ Tudo está em variáveis CSS no topo de `styles.css`; trocar a identidade depois
 - `styles.css` — visual e responsivo
 - `main.js` — preloader, scroll suave, animações, cursor, menu
 - `webgl.js` — esfera de partículas do hero que vira um "mar de dados" com o scroll
+
+## Cache dos arquivos
+
+O GitHub Pages deixa `styles.css` e `main.js` em cache por 10 minutos. Para o navegador não misturar HTML novo com CSS antigo, os links levam `?v=AAAAMMDDNN` em `index.html` (CSS e JS) e em `main.js` (import do `webgl.js`). Ao publicar uma mudança nesses arquivos, aumente esse número nos três lugares.
