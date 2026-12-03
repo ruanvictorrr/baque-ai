@@ -14,18 +14,21 @@ Abra http://localhost:5173 (precisa de servidor por causa dos módulos ES; abrir
 
 Em `main.js`, no topo, troque os contatos em `CONFIG`: número do WhatsApp, e-mail, Instagram e LinkedIn.
 
-## Identidade provisória
+## Identidade visual
 
 | Papel | Valor |
 |---|---|
-| Fundo (tinta) | `#07080a` |
-| Texto (areia) | `#ece8e1` |
-| Destaque (coral, pôr do sol) | `#ff5b2e` |
-| Apoio (água) | `#6ee7d8` |
+| Fundo (Deep Dark) | `#17252a` |
+| Texto (Pure White) | `#feffff` |
+| Destaque (Fresh Teal) | `#3aafa9` |
+| Apoio (Soft Mint) | `#def2f1` |
+| Institucional (Deep Teal) | `#2b7a78` |
 | Títulos | Clash Display |
 | Texto | Satoshi |
 | Acentos | Instrument Serif itálico |
 | Dados | JetBrains Mono |
+
+As cores ficam centralizadas como tokens no `:root` de `styles.css`.
 
 Tudo está em variáveis CSS no topo de `styles.css`; trocar a identidade depois é mexer ali.
 

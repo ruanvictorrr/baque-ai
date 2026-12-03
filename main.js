@@ -303,7 +303,7 @@ $$('.step').forEach((step) => {
   ScrollTrigger.create({
     trigger: step, start: 'top 65%', end: 'bottom 65%',
     onToggle: (self) => gsap.to(step.querySelector('.step__n'), {
-      backgroundColor: self.isActive ? '#ff5b2e' : '#07080a', color: self.isActive ? '#07080a' : '#ff5b2e', duration: 0.6,
+      backgroundColor: self.isActive ? '#3aafa9' : '#17252a', color: self.isActive ? '#17252a' : '#3aafa9', duration: 0.6,
     }),
   });
 });
