@@ -7,7 +7,7 @@ const CONFIG = {
   whatsapp: '5581900000000', // DDI + DDD + número, só dígitos
   whatsappMsg: 'Oi, Baque! Vim pelo site e quero conversar sobre uma solução para o meu negócio.',
   email: 'contato@baque.ai',
-  instagram: 'https://instagram.com/',
+  instagram: 'https://www.instagram.com/baque.ai',
   linkedin: 'https://linkedin.com/',
 };
 
@@ -101,7 +101,7 @@ const canvas = $('.webgl');
 const hasWebGL2 = gpu.webgl2 && !lite;
 const useFallback = () => { document.documentElement.classList.add('no-webgl'); canvas.style.display = 'none'; };
 if (!hasWebGL2) useFallback();
-else import('./webgl.js?v=2026120301')
+else import('./webgl.js?v=2026120302')
   .then((mod) => { gl = mod.createScene(canvas); setupGL(); })
   .catch((e) => { console.warn('WebGL indisponível', e); useFallback(); });
 
@@ -111,11 +111,77 @@ function setupGL() {
     morph: 1, camY: -0.4, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', endTrigger: '.manifesto', end: 'center center', scrub: 1.2 },
   });
-  // depois do manifesto o mar de partículas segue até o fim, mais discreto para não brigar com o texto
+  // depois do manifesto as partículas seguem até o fim, mais discretas para não brigar com o texto
   gsap.fromTo(canvas, { opacity: 1 }, {
     opacity: 0.55, ease: 'none',
     scrollTrigger: { trigger: '.manifesto', start: '55% center', end: 'bottom top', scrub: true },
   });
+  // do fim do manifesto até o rodapé: as partículas soltas sobem com o scroll (parallax)
+  gsap.to(gl.state, {
+    scroll: 1, ease: 'none',
+    scrollTrigger: { trigger: '.manifesto', start: 'bottom bottom', endTrigger: 'body', end: 'bottom bottom', scrub: 1.5 },
+  });
+  // seção final: as partículas se juntam num anel e voltam a brilhar
+  gsap.to(gl.state, {
+    end: 1, ease: 'none',
+    scrollTrigger: { trigger: '.cta', start: 'top 85%', end: 'center center', scrub: 1.5 },
+  });
+  gsap.fromTo(canvas, { opacity: 0.55 }, {
+    opacity: 0.8, ease: 'none', immediateRender: false,
+    scrollTrigger: { trigger: '.cta', start: 'top 85%', end: 'center center', scrub: true },
+  });
+  // depois da explosão, metade das partículas voa em bando pelos espaços livres de cada seção.
+  // [seção, x, y, espalhamento] — x/y em coordenadas de tela (-1 a 1).
+  const isMobile = window.matchMedia('(max-width: 900px)').matches;
+  const stops = isMobile ? [
+    ['.manifesto', 0, -0.65, 0.6], ['.services', 0, 0.55, 0.7], ['.why', 0, 0.6, 0.7], ['.process', 0, 0.6, 0.7],
+    ['.segments', 0, 0.6, 0.7], ['.where', 0, 0.6, 0.6], ['.faq', 0, 0.6, 0.6],
+  ] : [
+    ['.manifesto', 0.72, -0.62, 0.7], ['.services', 0.62, 0.42, 0.9], ['.why', 0.62, 0.4, 1.0], ['.process', 0.6, 0.05, 1.1],
+    ['.segments', -0.62, 0.38, 0.9], ['.where', -0.03, -0.6, 0.55], ['.faq', 0.8, 0.4, 0.75],
+  ];
+  let marks = [];
+  const measure = () => {
+    marks = stops.map(([sel, x, y, sp]) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { at: r.top + scrollY + Math.min(r.height, innerHeight) / 2 - innerHeight / 2, x, y, s: sp };
+    }).filter(Boolean);
+  };
+  // caminho contínuo (Catmull-Rom) passando pelo espaço livre de cada seção: o bando passeia
+  // sem parar entre elas; a inércia e a cauda ficam por conta do webgl.js
+  const cr = (p0, p1, p2, p3, t) => 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
+  const follow = () => {
+    if (!marks.length) return;
+    const y = scrollY, n = marks.length;
+    let i = 0, f = 0;
+    if (y <= marks[0].at) { i = 0; f = 0; }
+    else if (y >= marks[n - 1].at) { i = n - 1; f = 0; }
+    else {
+      while (i < n - 2 && y >= marks[i + 1].at) i++;
+      f = (y - marks[i].at) / (marks[i + 1].at - marks[i].at);
+      f -= Math.sin(f * Math.PI * 2) / (Math.PI * 2) * 0.6; // desacelera perto de cada espaço livre, sem parar
+    }
+    const m = (j) => marks[Math.max(0, Math.min(n - 1, j))];
+    const p0 = m(i - 1), p1 = m(i), p2 = m(i + 1), p3 = m(i + 2);
+    Object.assign(gl.state.flight, {
+      x: cr(p0.x, p1.x, p2.x, p3.x, f),
+      y: cr(p0.y, p1.y, p2.y, p3.y, f),
+      s: p1.s + (p2.s - p1.s) * f,
+    });
+  };
+  ScrollTrigger.addEventListener('refresh', () => { measure(); follow(); });
+  ScrollTrigger.create({ onUpdate: follow });
+  measure(); follow();
+  gsap.to(gl.state, {
+    flock: 1, ease: 'none',
+    scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'top 30%', scrub: 1.5 },
+  });
+
+  // scroll rápido deixa um rastro nas partículas soltas
+  if (lenis) lenis.on('scroll', (l) => { gl.state.vel = l.velocity; });
+  else ScrollTrigger.create({ onUpdate: (st) => { gl.state.vel = st.getVelocity() / 60; } });
   document.addEventListener('visibilitychange', () => gl.setRunning(!document.hidden));
   ScrollTrigger.refresh();
 }
