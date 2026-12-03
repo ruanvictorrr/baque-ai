@@ -1,12 +1,12 @@
 // ============================================================
-// zetta.ai — interações e coreografia
+// baque.ai — interações e coreografia
 // ============================================================
 
 // ---- Contatos (troque pelos dados reais) ----
 const CONFIG = {
   whatsapp: '5581900000000', // DDI + DDD + número, só dígitos
-  whatsappMsg: 'Oi, Zetta! Vim pelo site e quero conversar sobre uma solução para o meu negócio.',
-  email: 'contato@zetta.ai',
+  whatsappMsg: 'Oi, Baque! Vim pelo site e quero conversar sobre uma solução para o meu negócio.',
+  email: 'contato@baque.ai',
   instagram: 'https://instagram.com/',
   linkedin: 'https://linkedin.com/',
 };
