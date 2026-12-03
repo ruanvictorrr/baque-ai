@@ -1,4 +1,4 @@
-# zetta.ai — landing page
+# baque.ai — landing page
 
 Site estático (HTML + CSS + JS), sem build. Bibliotecas via CDN: GSAP + ScrollTrigger, Lenis e Three.js.
 
