@@ -251,7 +251,7 @@ gsap.to('.hero__bottom, .hero__top', {
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting));
 }, { rootMargin: '100px 0px' });
-$$('.hero, .ticker, .services, .why, .segments, .where').forEach((el) => io.observe(el));
+$$('.hero, .ticker, .services, .seo, .why, .segments, .where').forEach((el) => io.observe(el));
 
 // Manifesto: palavras acendem com o scroll
 const mWords = splitPlain($('[data-words]'), 'mw');
