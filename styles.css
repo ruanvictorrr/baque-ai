@@ -511,6 +511,10 @@ body.menu-open .menu__links a:nth-child(5) { transition-delay: 0.30s; }
 .seo__steps b { font-family: var(--f-display); font-weight: 500; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; margin-top: 1.4rem; }
 .seo__steps p { color: var(--color-text-muted); font-size: 0.95rem; }
 
+/* ---------- Vídeos UGC (reaproveita os blocos de .seo) ---------- */
+.ugc__note { display: flex; align-items: center; gap: 0.7rem; margin: clamp(2.5rem, 5vw, 4rem) var(--pad) 0; font-size: 0.72rem; line-height: 1.6; color: var(--color-text-muted); }
+.ugc__note .pulse { flex-shrink: 0; }
+
 @media (max-width: 1024px) {
   .seo__steps { grid-template-columns: 1fr 1fr; }
 }

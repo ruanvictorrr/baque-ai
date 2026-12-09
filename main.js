@@ -134,10 +134,10 @@ function setupGL() {
   // [seção, x, y, espalhamento] — x/y em coordenadas de tela (-1 a 1).
   const isMobile = window.matchMedia('(max-width: 900px)').matches;
   const stops = isMobile ? [
-    ['.manifesto', 0, -0.65, 0.6], ['.services', 0, 0.55, 0.7], ['.why', 0, 0.6, 0.7], ['.process', 0, 0.6, 0.7],
+    ['.manifesto', 0, -0.65, 0.6], ['.services', 0, 0.55, 0.7], ['.ugc', 0, 0.6, 0.7], ['.why', 0, 0.6, 0.7], ['.process', 0, 0.6, 0.7],
     ['.segments', 0, 0.6, 0.7], ['.where', 0, 0.6, 0.6], ['.faq', 0, 0.6, 0.6],
   ] : [
-    ['.manifesto', 0.72, -0.62, 0.7], ['.services', 0.62, 0.42, 0.9], ['.why', 0.62, 0.4, 1.0], ['.process', 0.6, 0.05, 1.1],
+    ['.manifesto', 0.72, -0.62, 0.7], ['.services', 0.62, 0.42, 0.9], ['.ugc', -0.62, 0.4, 0.9], ['.why', 0.62, 0.4, 1.0], ['.process', 0.6, 0.05, 1.1],
     ['.segments', -0.62, 0.38, 0.9], ['.where', -0.03, -0.6, 0.55], ['.faq', 0.8, 0.4, 0.75],
   ];
   let marks = [];
@@ -251,7 +251,7 @@ gsap.to('.hero__bottom, .hero__top', {
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting));
 }, { rootMargin: '100px 0px' });
-$$('.hero, .ticker, .services, .seo, .why, .segments, .where').forEach((el) => io.observe(el));
+$$('.hero, .ticker, .services, .seo, .ugc, .why, .segments, .where').forEach((el) => io.observe(el));
 
 // Manifesto: palavras acendem com o scroll
 const mWords = splitPlain($('[data-words]'), 'mw');
