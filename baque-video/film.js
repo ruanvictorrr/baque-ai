@@ -95,7 +95,7 @@
       ? ["Tecnologia", "de gente grande", "pro <em>seu negócio</em>", "local."]
       : ["Tecnologia de", "gente grande pro", "<em>seu negócio</em> local."]);
     const sub = el("p", "", null, box);
-    Object.assign(sub.style, { font: `500 ${port ? 30 : 30}px/1.4 var(--f-body)`, color: "var(--muted)", marginTop: "44px", maxWidth: "760px" });
+    Object.assign(sub.style, { font: "500 30px/1.4 var(--f-body)", color: "var(--muted)", marginTop: "44px", maxWidth: "760px" });
     const s = lines(sub, ["Sites, dashboards, automações e chatbots.", "Feito em Recife, pra quem faz Recife acontecer."]);
 
     // o ponto vira o marcador da linha de cima
@@ -386,7 +386,7 @@
     root.classList.add(V.orient);
     A = port ? { x: 0, y: 200 } : { x: 330, y: 0 };
     K = port ? 1.45 : 1;
-    if (Math.abs(parseFloat(root.dataset.duration) - total) > 0.01)
+    if (Math.abs(Number.parseFloat(root.dataset.duration) - total) > 0.01)
       console.error(`data-duration deveria ser ${total}`);
 
     // HUD

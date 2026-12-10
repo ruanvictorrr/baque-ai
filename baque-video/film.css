@@ -86,8 +86,8 @@ em, .serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; 
 .msg { max-width: 78%; padding: 18px 22px; border-radius: 24px; font: 500 23px/1.35 var(--f-body); opacity: 0; }
 .msg.me { align-self: flex-end; background: var(--teal); color: var(--bg); border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
 .msg.bot { align-self: flex-start; background: var(--surface-2); border-bottom-left-radius: 8px; transform-origin: 0 100%; }
-.typing { align-self: flex-start; display: flex; gap: 8px; padding: 22px 24px; border-radius: 24px;
-  background: var(--surface-2); opacity: 0; height: 0; overflow: hidden; display: none; }
+.typing { align-self: flex-start; display: none; gap: 8px; padding: 22px 24px; border-radius: 24px;
+  background: var(--surface-2); opacity: 0; height: 0; overflow: hidden; }
 .typing i { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); display: block; }
 
 /* Nós N8N */
